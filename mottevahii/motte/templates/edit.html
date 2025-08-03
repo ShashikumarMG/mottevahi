@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structured Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+            flex-direction: column;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        /* Existing Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            background: white;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+        input {
+            width: 60px;
+            text-align: center;
+            border: none;
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="4">ದಿನಾಂಕ</th>
+                <th rowspan="4"></th>
+                <th colspan="3">1</th>
+                <th colspan="3">2</th>
+                <th colspan="3">3</th>
+                <th colspan="3">4</th>
+                <th colspan="3">5</th>
+                <th colspan="3">1+5</th>
+                <th colspan="3">6</th>
+                <th colspan="3">7</th>
+                <th colspan="3">6+7</th>
+                <th colspan="3">1+7</th>
+            </tr>
+            <tr>
+                <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td rowspan="2"></td>
+                <td rowspan="2">Addmission</td>
+                <th>11</th> <th>11</th> <th>22</th>
+                <th>10</th> <th>10</th> <th>20</th>
+                <th>11</th> <th>13</th> <th>24</th>
+                <th>5</th> <th>6</th> <th>11</th>
+                <th>11</th> <th>13</th> <th>24</th>
+                <th>42</th> <th>51</th> <th>93</th>
+                <th>13</th> <th>14</th> <th>27</th>
+                <th>19</th> <th>11</th> <th>30</th>
+                <th>32</th> <th>25</th> <th>57</th>
+                <th>74</th> <th>76</th> <th>150</th>
+            </tr>
+            <tr>
+                <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+            </tr>
+
+            <form method="POST" id="" action="/create/">
+                {% csrf_token %}
+                <tr>
+                    <td rowspan="3">{{ row.date }}
+
+                        <input 
+                        type="date" 
+                        name="date" 
+                       
+                    >
+                    </td>
+                    <td>ಗಂಡು</td>
+                    <td><input onchange="submitForm()" type="number" name="gg1" value="{{ row.gg1 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gh1" value="{{ row.gh1 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="go1" value="{{ row.go1 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gg2" value="{{ row.gg2 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gh2" value="{{ row.gh2 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="go2" value="{{ row.go2 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gg3" value="{{ row.gg3 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gh3" value="{{ row.gh3 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="go3" value="{{ row.go3 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gg4" value="{{ row.gg4 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gh4" value="{{ row.gh4 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="go4" value="{{ row.go4 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gg5" value="{{ row.gg5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gh5" value="{{ row.gh5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="go5" value="{{ row.go5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gg1_5" value="{{ row.gg1_5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gh1_5" value="{{ row.gh1_5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gt1_5" value="{{ row.gt1_5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gg6" value="{{ row.gg6 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gh6" value="{{ row.gh6 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="go6" value="{{ row.go6 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gg7" value="{{ row.gg7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gh7" value="{{ row.gh7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="go7" value="{{ row.go7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gg6_7" value="{{ row.gg6_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gh6_7" value="{{ row.gh6_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="go6_7" value="{{ row.go6_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gg1_7" value="{{ row.gg1_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="gh1_7" value="{{ row.gh1_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="go1_7" value="{{ row.go1_7 }}"></td>
+                </tr>
+                <tr>
+                    <td>ಹೆಣ್ಣು</td>
+                    <td><input onchange="submitForm()" type="number" name="hg1" value="{{ row.hg1 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hh1" value="{{ row.hh1 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="ho1" value="{{ row.ho1 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hg2" value="{{ row.hg2 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hh2" value="{{ row.hh2 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="ho2" value="{{ row.ho2 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hg3" value="{{ row.hg3 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hh3" value="{{ row.hh3 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="ho3" value="{{ row.ho3 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hg4" value="{{ row.hg4 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hh4" value="{{ row.hh4 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="ho4" value="{{ row.ho4 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hg5" value="{{ row.hg5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hh5" value="{{ row.hh5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="ho5" value="{{ row.ho5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hg1_5" value="{{ row.hg1_5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hh1_5" value="{{ row.hh1_5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="ht1_5" value="{{ row.ht1_5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hg6" value="{{ row.hg6 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hh6" value="{{ row.hh6 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="ho6" value="{{ row.ho6 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hg7" value="{{ row.hg7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hh7" value="{{ row.hh7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="ho7" value="{{ row.ho7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hg6_7" value="{{ row.hg6_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hh6_7" value="{{ row.hh6_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="ho6_7" value="{{ row.ho6_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hg1_7" value="{{ row.hg1_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="hh1_7" value="{{ row.hh1_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="ho1_7" value="{{ row.ho1_7 }}"></td>
+                </tr>
+                <tr>
+                    <td>ಒಟ್ಟು</td>
+                    <td><input onchange="submitForm()" type="number" name="tg1" value="{{ row.tg1 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="th1" value="{{ row.th1 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="to1" value="{{ row.to1 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="tg2" value="{{ row.tg2 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="th2" value="{{ row.th2 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="to2" value="{{ row.to2 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="tg3" value="{{ row.tg3 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="th3" value="{{ row.th3 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="to3" value="{{ row.to3 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="tg4" value="{{ row.tg4 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="th4" value="{{ row.th4 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="to4" value="{{ row.to4 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="tg5" value="{{ row.tg5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="th5" value="{{ row.th5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="to5" value="{{ row.to5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="tg1_5" value="{{ row.tg1_5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="th1_5" value="{{ row.th1_5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="tt1_5" value="{{ row.tt1_5 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="tg6" value="{{ row.tg6 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="th6" value="{{ row.th6 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="to6" value="{{ row.to6 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="tg7" value="{{ row.tg7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="th7" value="{{ row.th7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="to7" value="{{ row.to7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="tg6_7" value="{{ row.tg6_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="th6_7" value="{{ row.th6_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="to6_7" value="{{ row.to6_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="tg1_7" value="{{ row.tg1_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="th1_7" value="{{ row.th1_7 }}"></td>
+                    <td><input onchange="submitForm()" type="number" name="to1_7" value="{{ row.to1_7 }}"></td>
+                </tr>
+            <tr>
+                <td colspan="3">
+                    <button type="submit">Save</button>
+                </td>
+            </tr>
+            </form>
+        </tbody>
+    </table>
+    <div class="container">
+        <h2>Download Monthly Report</h2>
+        <form id="pdfForm" method="POST" action="/report/">
+            {% csrf_token %}
+
+            <label for="year">Select Year:</label>
+            <select id="year" name="year" required>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+            </select>
+
+            <label for="month">Select Month:</label>
+            <select id="month" name="month" required>
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+            </select>
+
+            <button type="submit">Download PDF</button>
+        </form>
+    </div>
+    <hr style="height: 5px; background-color: black; border: none;">
+    <h1>------------------------JANUARY ----------------</h1>
+    <hr style="height: 5px; background-color: black; border: none;">
+
+    
+        <table>
+            <thead>
+                <tr>
+                    <th rowspan="4">ದಿನಾಂಕ</th>
+                    <th rowspan="4"></th>
+                    <th colspan="3">1</th>
+                    <th colspan="3">2</th>
+                    <th colspan="3">3</th>
+                    <th colspan="3">4</th>
+                    <th colspan="3">5</th>
+                    <th colspan="3">1+5</th>
+                    <th colspan="3">6</th>
+                    <th colspan="3">7</th>
+                    <th colspan="3">6+7</th>
+                    <th colspan="3">1+7</th>
+                </tr>
+                <tr>
+                    <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                    <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                    <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                    <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                    <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                    <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                    <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                    <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                    <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                    <th>ಗಂಡು</th> <th>ಹೆಣ್ಣು</th> <th>ಒಟ್ಟು</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="2"></td>
+                    <td rowspan="2">Addmission</td>
+                    <th>11</th> <th>11</th> <th>22</th>
+                    <th>10</th> <th>10</th> <th>20</th>
+                    <th>11</th> <th>13</th> <th>24</th>
+                    <th>5</th> <th>6</th> <th>11</th>
+                    <th>11</th> <th>13</th> <th>24</th>
+                    <th>42</th> <th>51</th> <th>93</th>
+                    <th>13</th> <th>14</th> <th>27</th>
+                    <th>19</th> <th>11</th> <th>30</th>
+                    <th>32</th> <th>25</th> <th>57</th>
+                    <th>74</th> <th>76</th> <th>150</th>
+                </tr>
+                <tr>
+                    <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                    <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                    <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                    <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                    <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                    <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                    <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                    <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                    <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                    <td>Egg</td><td>C/B</td><td>ಒಟ್ಟು</td>
+                </tr>
+                {% for row in data %}
+                <form method="POST" id="autoSubmitForm">
+                    {% csrf_token %}
+                    <input  type="hidden" name="id" value="{{ row.id }}">
+                    <tr>
+                        <td rowspan="3" >
+                            <p>{{row.date|date}}</p>
+                            <input 
+                            type="date" 
+                            name="date" 
+                           
+                        >
+                        
+                        </td>
+                       
+
+                        <td>ಗಂಡು</td>
+                        <td><input onchange="submitForm()" type="number" name="gg1" value="{{ row.gg1 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gh1" value="{{ row.gh1 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="go1" value="{{ row.go1 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gg2" value="{{ row.gg2 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gh2" value="{{ row.gh2 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="go2" value="{{ row.go2 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gg3" value="{{ row.gg3 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gh3" value="{{ row.gh3 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="go3" value="{{ row.go3 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gg4" value="{{ row.gg4 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gh4" value="{{ row.gh4 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="go4" value="{{ row.go4 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gg5" value="{{ row.gg5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gh5" value="{{ row.gh5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="go5" value="{{ row.go5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gg1_5" value="{{ row.gg1_5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gh1_5" value="{{ row.gh1_5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gt1_5" value="{{ row.gt1_5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gg6" value="{{ row.gg6 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gh6" value="{{ row.gh6 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="go6" value="{{ row.go6 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gg7" value="{{ row.gg7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gh7" value="{{ row.gh7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="go7" value="{{ row.go7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gg6_7" value="{{ row.gg6_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gh6_7" value="{{ row.gh6_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="go6_7" value="{{ row.go6_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gg1_7" value="{{ row.gg1_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="gh1_7" value="{{ row.gh1_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="go1_7" value="{{ row.go1_7 }}"></td>
+                    </tr>
+                    <tr>
+                        <td>ಹೆಣ್ಣು</td>
+                        <td><input onchange="submitForm()" type="number" name="hg1" value="{{ row.hg1 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hh1" value="{{ row.hh1 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="ho1" value="{{ row.ho1 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hg2" value="{{ row.hg2 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hh2" value="{{ row.hh2 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="ho2" value="{{ row.ho2 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hg3" value="{{ row.hg3 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hh3" value="{{ row.hh3 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="ho3" value="{{ row.ho3 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hg4" value="{{ row.hg4 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hh4" value="{{ row.hh4 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="ho4" value="{{ row.ho4 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hg5" value="{{ row.hg5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hh5" value="{{ row.hh5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="ho5" value="{{ row.ho5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hg1_5" value="{{ row.hg1_5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hh1_5" value="{{ row.hh1_5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="ht1_5" value="{{ row.ht1_5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hg6" value="{{ row.hg6 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hh6" value="{{ row.hh6 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="ho6" value="{{ row.ho6 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hg7" value="{{ row.hg7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hh7" value="{{ row.hh7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="ho7" value="{{ row.ho7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hg6_7" value="{{ row.hg6_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hh6_7" value="{{ row.hh6_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="ho6_7" value="{{ row.ho6_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hg1_7" value="{{ row.hg1_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="hh1_7" value="{{ row.hh1_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="ho1_7" value="{{ row.ho1_7 }}"></td>
+                    </tr>
+                    <tr>
+                        <td>ಒಟ್ಟು</td>
+                        <td><input onchange="submitForm()" type="number" name="tg1" value="{{ row.tg1 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="th1" value="{{ row.th1 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="to1" value="{{ row.to1 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="tg2" value="{{ row.tg2 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="th2" value="{{ row.th2 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="to2" value="{{ row.to2 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="tg3" value="{{ row.tg3 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="th3" value="{{ row.th3 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="to3" value="{{ row.to3 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="tg4" value="{{ row.tg4 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="th4" value="{{ row.th4 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="to4" value="{{ row.to4 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="tg5" value="{{ row.tg5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="th5" value="{{ row.th5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="to5" value="{{ row.to5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="tg1_5" value="{{ row.tg1_5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="th1_5" value="{{ row.th1_5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="tt1_5" value="{{ row.tt1_5 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="tg6" value="{{ row.tg6 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="th6" value="{{ row.th6 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="to6" value="{{ row.to6 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="tg7" value="{{ row.tg7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="th7" value="{{ row.th7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="to7" value="{{ row.to7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="tg6_7" value="{{ row.tg6_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="th6_7" value="{{ row.th6_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="to6_7" value="{{ row.to6_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="tg1_7" value="{{ row.tg1_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="th1_7" value="{{ row.th1_7 }}"></td>
+                        <td><input onchange="submitForm()" type="number" name="to1_7" value="{{ row.to1_7 }}"></td>
+                    </tr>
+                <tr>
+                    <td colspan="3">
+                        <button type="submit">Save</button>
+                    </td>
+                </tr>
+                </form>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <script>
+            function submitForm() {
+                document.getElementById("autoSubmitForm").submit();
+
+            }
+            </script>
+
+</body>
+</html>
